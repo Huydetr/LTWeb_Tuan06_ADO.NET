@@ -1,0 +1,38 @@
+﻿@using System.Data;
+@model DataRow
+
+@{
+    ViewBag.Title = Model["TenSP"].ToString();
+}
+
+<div class="product-detail">
+    <div class="product-image">
+        @* Trỏ đến hình ảnh *@
+        <img id="detail-image"
+             src="@Url.Content("~/Images/" + Model["Hinh"])"
+             alt="@Model["TenSP"]">
+    </div>
+    <div class="product-info">
+        <h1 id="detail-title" class="product-title">@Model["TenSP"]</h1>
+        <p class="product-price">@String.Format("{0:N0}", Model["Gia"]) VNĐ</p>
+
+        <div class="product-features">
+            <h3>Mô tả chi tiết</h3>
+            <p id="detail-description" class="product-description">
+                @* Hiển thị Mô tả đầy đủ *@
+                @Model["MoTa"]
+            </p>
+            <ul>
+                <li>Mã sản phẩm: **@Model["MaSP"]**</li>
+                <li>Mã loại: **@Model["MaLoai"]**</li>
+                <li>Chất liệu tốt, bền bỉ</li>
+                <li>Giao hàng miễn phí toàn quốc (Mẫu tĩnh)</li>
+            </ul>
+        </div>
+
+        <div class="product-actions">
+            <button class="btn-buy">Thêm vào Giỏ hàng</button>
+            @Html.ActionLink("Quay Lại", "Index", "Home", null, new { @class = "card-button" })
+        </div>
+    </div>
+</div>

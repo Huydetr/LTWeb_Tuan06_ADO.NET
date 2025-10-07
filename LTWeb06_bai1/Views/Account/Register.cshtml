@@ -1,0 +1,57 @@
+﻿@using System.Web.Mvc
+
+@{
+    ViewBag.Title = "Đăng Ký Tài Khoản";
+    // Chúng ta không cần layout đầy đủ cho trang form, nhưng nếu dùng Layout, hãy giữ nguyên
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="container">
+        <div class="form-container">
+            <h2 class="form-title">ĐĂNG KÝ TÀI KHOẢN</h2>
+
+            @* Dùng BeginForm để gửi dữ liệu về POST Register Action *@
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "register-form", role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label for="tenKH">Họ và Tên</label>
+                    <input type="text" id="tenKH" name="tenKH" required value="@ViewBag.tenKH" />
+                </div>
+
+                <div class="form-group">
+                    <label for="sdt">Số Điện Thoại (Tên đăng nhập)</label>
+                    <input type="tel" id="sdt" name="sdt" required value="@ViewBag.sdt" />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="@ViewBag.email" />
+                </div>
+
+                <div class="form-group">
+                    <label for="matKhau">Mật Khẩu</label>
+                    <input type="password" id="matKhau" name="matKhau" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="xacNhanMatKhau">Xác Nhận Mật Khẩu</label>
+                    <input type="password" id="xacNhanMatKhau" name="xacNhanMatKhau" required />
+                </div>
+
+                if (ViewBag.Error != null)
+                {
+                    <p class="text-danger" style="color: #e74c3c; margin-top: 10px;">@ViewBag.Error</p>
+                }
+
+                <button type="submit" class="btn btn-primary w-100">ĐĂNG KÝ</button>
+            }
+
+            <div class="form-footer">
+                <p>Đã có tài khoản? @Html.ActionLink("Đăng nhập ngay", "Login", "Account")</p>
+            </div>
+        </div>
+    </div>
+</main>

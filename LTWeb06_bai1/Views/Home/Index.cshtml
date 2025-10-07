@@ -1,0 +1,33 @@
+﻿@using System.Data;
+@model DataTable
+
+@{
+    ViewBag.Title = ViewBag.TieuDe ?? "Tất cả Sản phẩm";
+}
+
+<h2 class="section-title">@ViewBag.TieuDe</h2>
+
+<div class="card-container">
+
+    @* Lặp qua từng DataRow từ Model (DataTable) *@
+    @foreach (DataRow row in Model.Rows)
+    {
+        <div class="card">
+            <div class="card-img-container">
+                @* Trỏ đến hình ảnh trong thư mục Images *@
+                <img src="@Url.Content("~/Images/" + row["Hinh"])"
+                     alt="@row["TenSP"]"
+                     class="card-img">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">@row["TenSP"]</h3>
+                @* Hiển thị mô tả ngắn hoặc mô tả đầu tiên *@
+                <p class="card-text">@(row["MoTa"].ToString().Length > 50 ? row["MoTa"].ToString().Substring(0, 50) + "..." : row["MoTa"])</p>
+                <p class="card-text">Giá: <span style="font-weight: bold; color: #e74c3c;">@String.Format("{0:N0}", row["Gia"]) VNĐ</span></p>
+
+                @* Liên kết động đến trang chi tiết (Details) *@
+                @Html.ActionLink("Xem Chi Tiết", "Details", "Home", new { id = row["MaSP"] }, new { @class = "card-button" })
+            </div>
+        </div>
+    }
+</div>
